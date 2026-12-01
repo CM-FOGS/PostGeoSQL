@@ -54,7 +54,9 @@ The authors and developers of the functions or functions body used in the projec
 
 © mustaccio https://dba.stackexchange.com/users/23721/mustaccio;
 
-© Michael W.Towes https://github.com/mwtoews.
+© Michael W.Towes https://github.com/mwtoews;
+
+© Glen Edmonds https://stackoverflow.com/users/256196/bohemian.
 
 Links to published SQL/GeoSQL functions on the Q&A website:
 
@@ -82,7 +84,7 @@ Links to published SQL/GeoSQL functions on the Q&A website:
 22) ST_RemovingHolesInPolygonsByArea - https://gis.stackexchange.com/q/431664/120129;  
 23) generate_numbers_interval_as_descending_order, generate_numbers_interval_des_ascending_order, generate_numbers_notnull_dupl_border_interval_ascending_order, generate_identical_numbers_notnull_interval_ascending_order - https://dba.stackexchange.com/a/337260/222586; https://dba.stackexchange.com/a/337294/222586;
 24) ST_BufferClusteringRequiredDistance - https://gis.stackexchange.com/a/312261/120129;
-26) ST_GeoAstroide - https://gis.stackexchange.com/a/492258/120129; https://stackoverflow.com/a/79878241/31874107;
+26) ST_GeoAstroide - https://gis.stackexchange.com/a/492258/120129; https://stackoverflow.com/a/79878241/31874107; https://stackoverflow.com/a/80019413;
 27) ST_DissolvePolygonsByNumericalValues - https://gis.stackexchange.com/a/495597/120129;
 28) ST_MultyRingsBuffersFromPoint, ST_RegularPolygon - https://stackoverflow.com/a/80004138/31874107;
 

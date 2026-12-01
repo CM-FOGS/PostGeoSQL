@@ -39,3 +39,4 @@ SELECT ST_SetSrid(ST_MakeLine(ST_GeoAstroide(geom, 1, i, 1, 1.5, 1, 1) ORDER BY 
 Explanation:
 This is a magiс geofunction :-) for drawing similar, scalable, controllable circle, or any part of itcurved lines, contours of curved figures, various ellipses, various polygonal figures (3 or more sides), spirals...
 By changing the "+" and "-" signs in the second and third parameters it is possible to change the direction of the spiral unwinding.
+Code optimization: "ORDER BY i" is © Glen Edmonds https://stackoverflow.com/users/256196/bohemian.

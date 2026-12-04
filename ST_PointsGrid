@@ -1,5 +1,5 @@
 DROP FUNCTION IF EXISTS ST_PointsGrid(
-     	  nrow integer, 
+        nrow integer, 
         ncol integer,
         xsize float8, 
         ysize float8,

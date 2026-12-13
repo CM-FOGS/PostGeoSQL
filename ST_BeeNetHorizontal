@@ -1,0 +1,46 @@
+DROP FUNCTION IF EXISTS ST_BeeNetHorizontal(
+        nrow integer, 
+        ncol integer,
+        xsize float8,
+	      ysize float8,
+        x0 float8 DEFAULT 0,
+        y0 float8 DEFAULT 0,
+        OUT "row" integer, 
+        OUT col integer,
+        OUT geom geometry)
+
+CREATE OR REPLACE FUNCTION ST_BeeNetHorizontal(
+	      nrow integer, 
+        ncol integer,
+        xsize float8,
+	      ysize float8,
+        x0 float8 DEFAULT 0,
+        y0 float8 DEFAULT 0,
+        OUT "row" integer, 
+        OUT col integer,
+        OUT geom geometry)
+        RETURNS SETOF record AS
+$$
+WITH
+tbla AS (SELECT i + 1 AS row, j + 1 AS col, ST_Translate(geom, j*3*$3+$5, i*2*(SQRT(3)/2)*$4+$6) geom
+FROM generate_series(0, $1 - 1) AS i,
+     generate_series(0, $2 - 1) AS j,
+(SELECT ST_Point(0,0)::geometry AS geom) foo),
+tblb AS (SELECT i + 1 AS row, j + 1 AS col, ST_Translate(geom, j*3*$3+$5, i*2*(SQRT(3)/2)*$4+$6) geom
+FROM generate_series(0, $1 - 1) AS i,
+     generate_series(0, $2 - 1) AS j, 
+(SELECT ST_Point(SQRT(3)*(SQRT(3)/2)*$3, (SQRT(3)/2)*$4) geom) foo),
+tblc AS (SELECT row, col, geom FROM tbla UNION SELECT row, col, geom FROM tblb)
+SELECT row, col, ST_MakePolygon(ST_MakeLine(ST_GeoAstroide(geom, $3, i, 1, 1, 1, 1) ORDER BY i)) geom FROM 
+	(SELECT row, col, geom FROM tblc GROUP BY row, col, geom) foo CROSS JOIN generate_series (0,360) AS step(i) WHERE i IN
+ (0,60,120,180,240,300,360) GROUP BY row, col, geom;
+$$ LANGUAGE sql IMMUTABLE STRICT;
+
+*
+The SQL function creates a two‑dimensional grid of regular horizontal hexagonal polygons, starting from the center of the south‑western cell of the hexagonal grid. The cell size is equal to the major radius of the circumscribed circle (R).
+Example:
+SELECT row, col, ST_SetSRID(geom,4326) geom FROM (SELECT (ST_BeeNetHorizontal(10, 10, 1, 1, 0, 0)).* AS geom) foo
+or
+SELECT ST_Collect(ST_SetSRID(geom,4326)) geom FROM (SELECT (ST_BeeNetHorizontal(10, 10, 1, 1, 0, 0)).* AS geom) foo
+or
+SELECT ST_SetSRID(geom,4326) geom FROM (SELECT (ST_BeeNetHorizontal(1, 1, 1, 1, 0, 0)).* AS geom) foo LIMIT 1;

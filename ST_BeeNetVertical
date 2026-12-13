@@ -2,7 +2,7 @@ DROP FUNCTION IF EXISTS ST_ST_BeeNetVertical(
         nrow integer, 
         ncol integer,
         xsize float8,
-	      ysize float8,
+	    ysize float8,
         x0 float8 DEFAULT 0,
         y0 float8 DEFAULT 0,
         OUT "row" integer, 
@@ -10,10 +10,10 @@ DROP FUNCTION IF EXISTS ST_ST_BeeNetVertical(
         OUT geom geometry)
 
 CREATE OR REPLACE FUNCTION ST_BeeNetVertical(
-	      nrow integer, 
+	    nrow integer, 
         ncol integer,
         xsize float8,
-	      ysize float8,
+	    ysize float8,
         x0 float8 DEFAULT 0,
         y0 float8 DEFAULT 0,
         OUT "row" integer, 
@@ -32,8 +32,8 @@ FROM generate_series(0, $1 - 1) AS i,
 (SELECT ST_Point((SQRT(3)/2)*$3, SQRT(3)*(SQRT(3)/2)*$4) geom) foo),
 tblc AS (SELECT row, col, geom FROM tbla UNION SELECT row, col, geom FROM tblb)
 SELECT row, col, ST_MakePolygon(ST_MakeLine(ST_GeoAstroide(geom, $3, i, 1, 1, 1, 1) ORDER BY i)) geom FROM 
-	(SELECT row, col, geom FROM tblc GROUP BY row, col, geom) foo CROSS JOIN generate_series (0,390) AS step(i) WHERE i IN
- (30,90,150,210,270,330,390) GROUP BY row, col, geom;
+(SELECT row, col, geom FROM tblc GROUP BY row, col, geom) foo CROSS JOIN generate_series (0,390) AS step(i) WHERE i IN
+(30,90,150,210,270,330,390) GROUP BY row, col, geom;
 $$ LANGUAGE sql IMMUTABLE STRICT;
 
 *

@@ -1,25 +1,25 @@
 DROP FUNCTION IF EXISTS ST_BeeNetHorizontal(
-        nrow integer, 
-        ncol integer,
-        xsize float8,
-	    ysize float8,
-        x0 float8 DEFAULT 0,
-        y0 float8 DEFAULT 0,
-        OUT "row" integer, 
-        OUT col integer,
-        OUT geom geometry)
+nrow integer, 
+ncol integer,
+xsize float8,
+ysize float8,
+x0 float8 DEFAULT 0,
+y0 float8 DEFAULT 0,
+OUT "row" integer, 
+OUT col integer,
+OUT geom geometry)
 
 CREATE OR REPLACE FUNCTION ST_BeeNetHorizontal(
-	    nrow integer, 
-        ncol integer,
-        xsize float8,
-	    ysize float8,
-        x0 float8 DEFAULT 0,
-        y0 float8 DEFAULT 0,
-        OUT "row" integer, 
-        OUT col integer,
-        OUT geom geometry)
-        RETURNS SETOF record AS
+nrow integer, 
+ncol integer,
+xsize float8,
+ysize float8,
+x0 float8 DEFAULT 0,
+y0 float8 DEFAULT 0,
+OUT "row" integer, 
+OUT col integer,
+OUT geom geometry)
+RETURNS SETOF record AS
 $$
 WITH
 tbla AS (SELECT i + 1 AS row, j + 1 AS col, ST_Translate(geom, j*3*$3+$5, i*2*(SQRT(3)/2)*$4+$6) geom

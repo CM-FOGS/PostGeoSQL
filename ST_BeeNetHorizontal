@@ -32,8 +32,8 @@ FROM generate_series(0, $1 - 1) AS i,
 (SELECT ST_Point(SQRT(3)*(SQRT(3)/2)*$3, (SQRT(3)/2)*$4) geom) foo),
 tblc AS (SELECT row, col, geom FROM tbla UNION SELECT row, col, geom FROM tblb)
 SELECT row, col, ST_MakePolygon(ST_MakeLine(ST_GeoAstroide(geom, $3, i, 1, 1, 1, 1) ORDER BY i)) geom FROM 
-	(SELECT row, col, geom FROM tblc GROUP BY row, col, geom) foo CROSS JOIN generate_series (0,360) AS step(i) WHERE i IN
- (0,60,120,180,240,300,360) GROUP BY row, col, geom;
+(SELECT row, col, geom FROM tblc GROUP BY row, col, geom) foo CROSS JOIN generate_series (0,360) AS step(i) WHERE i IN
+(0,60,120,180,240,300,360) GROUP BY row, col, geom;
 $$ LANGUAGE sql IMMUTABLE STRICT;
 
 *
